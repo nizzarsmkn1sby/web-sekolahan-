@@ -3,7 +3,7 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import PageHeader from "@/components/layout/PageHeader";
-import { HelpCircle, ChevronDown, MessageSquare } from "lucide-react";
+import { HelpCircle, ChevronDown, MessageSquare, ArrowRight } from "lucide-react";
 
 const faqs = [
   { q: "Apa saja syarat untuk mendaftar PPDB?",             a: "Calon siswa harus memiliki ijazah/SKHUN SMP/MTs atau sederajat, usia maksimal 21 tahun per 1 Juli tahun ajaran baru, dan mengisi formulir pendaftaran online secara lengkap." },
@@ -18,54 +18,81 @@ const faqs = [
 
 export default function FaqPage() {
   return (
-    <main className="min-h-screen" style={{ background: "#f4f7fb" }}>
+    <main className="min-h-screen" style={{ background: "var(--c-bg)" }}>
       <Navbar />
+      
       <PageHeader
         title="Pertanyaan Umum (FAQ)"
-        subtitle="Temukan jawaban atas pertanyaan yang sering diajukan seputar PPDB dan kegiatan sekolah."
+        subtitle="Temukan jawaban atas pertanyaan yang sering diajukan seputar PPDB dan kegiatan sekolah SMK Nusantara Jaya."
         accent="Bantuan & Informasi"
-        breadcrumbs={[{ label: "Hubungi Kami" }, { label: "Kotak Pertanyaan" }]}
+        breadcrumbs={[
+          { label: "Hubungi Kami", href: "/contact" }, 
+          { label: "FAQ Online" }
+        ]}
         variant="teal"
       />
 
-      <section className="py-16">
+      <section className="py-16 md:py-24">
         <div className="max-w-3xl mx-auto px-6">
-          <div className="mb-10">
+          {/* Section Header */}
+          <div className="mb-12 animate-slide-up">
             <div className="section-divider" />
-            <h2 className="text-2xl font-black" style={{ color: "#1a2535" }}>FAQ PPDB & Sekolah</h2>
-            <p className="text-sm mt-1" style={{ color: "#8295a8" }}>Klik pertanyaan untuk melihat jawaban</p>
+            <h2 className="text-2xl md:text-3xl font-black mb-2" style={{ color: "var(--c-slate-900)" }}>
+              FAQ PPDB & Sekolah
+            </h2>
+            <p className="text-sm md:text-base" style={{ color: "var(--c-slate-500)" }}>
+              Klik pada pertanyaan untuk melihat jawaban detail yang Anda butuhkan.
+            </p>
           </div>
 
-          <div className="space-y-2.5 animate-slide-up">
+          {/* FAQ Accordion */}
+          <div className="space-y-3.5 stagger">
             {faqs.map((faq, i) => (
               <details
                 key={i}
-                className="group overflow-hidden"
+                className="group overflow-hidden animate-slide-up"
                 style={{
-                  background: "#fff",
-                  border: "1px solid #dde6ef",
-                  borderRadius: "10px",
+                  background: "var(--c-surface)",
+                  border: "1px solid var(--c-border)",
+                  borderRadius: "12px",
+                  transition: "all 0.3s ease"
                 }}
               >
                 <summary
-                  className="flex items-center justify-between px-5 py-4 cursor-pointer select-none list-none transition-colors"
-                  style={{ color: "#1a2535" }}
+                  className="flex items-center justify-between px-6 py-5 cursor-pointer select-none list-none group-hover:bg-[#f8fafc] transition-colors"
+                  style={{ color: "var(--c-slate-900)" }}
                 >
-                  <div className="flex items-start gap-3">
-                    <HelpCircle size={16} className="shrink-0 mt-0.5" style={{ color: "#1a7872" }} />
-                    <span className="font-semibold text-[13.5px] leading-snug">{faq.q}</span>
+                  <div className="flex items-start gap-4">
+                    <div 
+                      className="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 mt-0.5"
+                      style={{ background: "var(--c-teal-pale)" }}
+                    >
+                      <HelpCircle size={14} style={{ color: "var(--c-teal)" }} />
+                    </div>
+                    <span className="font-bold text-[14.5px] leading-snug md:text-base">
+                      {faq.q}
+                    </span>
                   </div>
-                  <ChevronDown
-                    size={16}
-                    className="shrink-0 ml-4 transition-transform duration-300 group-open:rotate-180"
-                    style={{ color: "#8295a8" }}
-                  />
+                  <div 
+                    className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 ml-4 transition-all duration-300 group-open:rotate-180 group-open:bg-teal-50"
+                    style={{ background: "#f4f7fb" }}
+                  >
+                    <ChevronDown size={14} style={{ color: "var(--c-slate-400)" }} />
+                  </div>
                 </summary>
+                
                 <div
-                  className="px-5 pb-5 pt-3"
-                  style={{ borderTop: "1px solid #f4f7fb", background: "#fafcfe" }}
+                  className="px-6 pb-6 pt-2"
+                  style={{ 
+                    borderTop: "1px solid var(--c-border-soft)", 
+                    background: "linear-gradient(to bottom, #fafcfe, #ffffff)" 
+                  }}
                 >
-                  <p className="text-sm leading-relaxed pl-7" style={{ color: "#5a6a7a" }}>{faq.a}</p>
+                  <div className="pl-10">
+                    <p className="text-sm md:text-[14.5px] leading-relaxed" style={{ color: "var(--c-slate-700)" }}>
+                      {faq.a}
+                    </p>
+                  </div>
                 </div>
               </details>
             ))}
@@ -73,26 +100,52 @@ export default function FaqPage() {
 
           {/* Contact CTA */}
           <div
-            className="mt-12 p-7 rounded-xl text-center relative overflow-hidden"
-            style={{ background: "linear-gradient(135deg, #1e3a55, #1a7872)" }}
+            className="mt-16 p-8 md:p-10 rounded-2xl text-center relative overflow-hidden shadow-xl animate-fade-in"
+            style={{ 
+              background: "linear-gradient(135deg, var(--c-navy), #0d2a42)",
+              animationDelay: "0.5s" 
+            }}
           >
+            {/* Animated Pattern Decor */}
             <div
-              className="absolute inset-0 pointer-events-none"
-              style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px)", backgroundSize: "20px 20px" }}
+              className="absolute inset-0 opacity-10 pointer-events-none"
+              style={{ 
+                backgroundImage: "radial-gradient(var(--c-gold) 1px, transparent 1px)", 
+                backgroundSize: "24px 24px" 
+              }}
             />
-            <div className="relative z-10">
-              <MessageSquare size={28} className="mx-auto mb-3 text-white opacity-60" />
-              <p className="text-white font-bold mb-1">Masih ada pertanyaan?</p>
-              <p className="text-sm mb-5" style={{ color: "rgba(255,255,255,0.6)" }}>
-                Kirim pesan langsung dan kami akan segera merespons.
-              </p>
-              <a
-                href="/contact#message"
-                className="inline-block px-7 py-3 font-bold text-sm rounded-xl transition-opacity"
-                style={{ background: "linear-gradient(135deg, #c5892a, #d9a44a)", color: "#fff" }}
+            
+            <div className="relative z-10 max-w-lg mx-auto">
+              <div 
+                className="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mx-auto mb-6 backdrop-blur-sm"
+                style={{ border: "1px solid rgba(255,255,255,0.1)" }}
               >
-                Kirim Pesan
-              </a>
+                <MessageSquare size={32} className="text-white" />
+              </div>
+              
+              <h3 className="text-xl md:text-2xl font-black text-white mb-3">
+                Masih ada pertanyaan lain?
+              </h3>
+              <p className="text-sm md:text-base mb-8 leading-relaxed" style={{ color: "rgba(255,255,255,0.7)" }}>
+                Tim Customer Service kami siap membantu Anda memberikan informasi lebih lanjut mengenai pendaftaran.
+              </p>
+              
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <a
+                  href="/contact#message"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-3.5 font-bold text-sm rounded-xl transition-all hover:scale-105 active:scale-95"
+                  style={{ background: "linear-gradient(135deg, var(--c-gold), var(--c-gold-mid))", color: "#fff" }}
+                >
+                  Kirim Pesan <ArrowRight size={16} />
+                </a>
+                <a
+                  href="https://wa.me/628123456789"
+                  target="_blank"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-3.5 font-bold text-sm rounded-xl transition-all hover:bg-white/10 border border-white/20 text-white"
+                >
+                  WhatsApp Kami
+                </a>
+              </div>
             </div>
           </div>
         </div>

@@ -142,7 +142,6 @@ export default function Navbar() {
                       <div
                         className="absolute top-full left-0 w-[300px] bg-white z-50 overflow-hidden animate-scale-in"
                         style={{
-                          borderTop: "3px solid #c5892a",
                           borderRadius: "0 0 12px 12px",
                           boxShadow: "0 20px 60px rgba(30,58,85,0.14), 0 4px 16px rgba(30,58,85,0.08)",
                           border: "1px solid #dde6ef",
