@@ -1,26 +1,236 @@
 @import "tailwindcss";
 
+/* ═══════════════════════════════════════════════════
+   DESIGN SYSTEM — Soft Elegant Palette
+═══════════════════════════════════════════════════ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ── Primary Navy (softer, more sophisticated) */
+  --c-navy:       #1e3a55;
+  --c-navy-mid:   #2a5073;
+  --c-navy-soft:  #3d6b8e;
+  --c-navy-pale:  #e8f0f8;
+
+  /* ── Gold Accent (warm, not flashy) */
+  --c-gold:       #c5892a;
+  --c-gold-mid:   #d9a44a;
+  --c-gold-pale:  #fdf3dc;
+
+  /* ── Teal Complement (variety & life) */
+  --c-teal:       #1a7872;
+  --c-teal-mid:   #2a9589;
+  --c-teal-pale:  #e0f5f3;
+
+  /* ── Rose Accent (subtle warm highlight) */
+  --c-rose:       #c05c6a;
+  --c-rose-pale:  #fdf0f1;
+
+  /* ── Slate Neutrals */
+  --c-slate-900:  #1a2535;
+  --c-slate-700:  #364558;
+  --c-slate-500:  #5a6a7a;
+  --c-slate-400:  #8295a8;
+  --c-slate-200:  #c8d5e2;
+  --c-slate-100:  #e2eaf2;
+  --c-slate-50:   #f4f7fb;
+
+  /* ── Surfaces */
+  --c-bg:         #f4f7fb;
+  --c-surface:    #ffffff;
+  --c-border:     #dde6ef;
+  --c-border-soft:#eef2f7;
+
+  /* ── Semantic */
+  --background:   #f4f7fb;
+  --foreground:   #1a2535;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ═══════════════════════════════════════════════════
+   BASE STYLES
+═══════════════════════════════════════════════════ */
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--c-bg);
+  color: var(--c-slate-900);
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ═══════════════════════════════════════════════════
+   PAGE TRANSITION
+═══════════════════════════════════════════════════ */
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.page-transition {
+  animation: pageEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-fade-in  { animation: fadeIn  0.4s ease-out both; }
+.animate-slide-up { animation: slideUp 0.5s cubic-bezier(0.22,1,0.36,1) both; }
+.animate-scale-in { animation: scaleIn 0.4s cubic-bezier(0.22,1,0.36,1) both; }
+
+/* Staggered children */
+.stagger > *:nth-child(1) { animation-delay: 0ms;  }
+.stagger > *:nth-child(2) { animation-delay: 80ms; }
+.stagger > *:nth-child(3) { animation-delay: 160ms; }
+.stagger > *:nth-child(4) { animation-delay: 240ms; }
+.stagger > *:nth-child(5) { animation-delay: 320ms; }
+.stagger > *:nth-child(6) { animation-delay: 400ms; }
+
+/* ═══════════════════════════════════════════════════
+   UTILITY CLASSES
+═══════════════════════════════════════════════════ */
+
+/* Section divider */
+.section-divider {
+  width: 44px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--c-navy), var(--c-teal));
+  border-radius: 99px;
+  margin-bottom: 0.875rem;
+}
+
+/* Gradient text */
+.text-gradient-navy {
+  background: linear-gradient(135deg, var(--c-navy) 0%, var(--c-teal) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, var(--c-gold) 0%, #e8b84a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Card base */
+.card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: 12px;
+  transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+.card:hover {
+  box-shadow: 0 8px 32px rgba(30, 58, 85, 0.10);
+  transform: translateY(-2px);
+  border-color: rgba(30, 58, 85, 0.18);
+}
+
+/* Nav item hover underline effect */
+.nav-underline {
+  position: relative;
+}
+.nav-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--c-gold);
+  border-radius: 99px;
+  transition: width 0.25s ease;
+}
+.nav-underline:hover::after,
+.nav-underline.active::after {
+  width: 100%;
+}
+
+/* Section alternating backgrounds */
+.section-white    { background: #ffffff; }
+.section-slate    { background: var(--c-slate-50); }
+.section-teal     { background: var(--c-teal-pale); }
+.section-navy     {
+  background: linear-gradient(135deg, var(--c-navy) 0%, #0d2a42 100%);
+  color: #fff;
+}
+.section-gold     { background: var(--c-gold-pale); }
+
+/* Smooth image hover */
+img {
+  transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
+}
+
+/* ═══════════════════════════════════════════════════
+   SCROLLBAR
+═══════════════════════════════════════════════════ */
+::-webkit-scrollbar        { width: 7px; }
+::-webkit-scrollbar-track  { background: var(--c-slate-50); }
+::-webkit-scrollbar-thumb  {
+  background: var(--c-slate-200);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--c-navy-soft); }
+
+/* ═══════════════════════════════════════════════════
+   FOCUS RING
+═══════════════════════════════════════════════════ */
+*:focus-visible {
+  outline: 2px solid var(--c-navy-mid);
+  outline-offset: 3px;
+}
+
+/* ═══════════════════════════════════════════════════
+   FORM INPUTS — Consistent across all pages
+═══════════════════════════════════════════════════ */
+.form-input {
+  width: 100%;
+  background: #fff;
+  border: 1.5px solid var(--c-border);
+  border-radius: 8px;
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  color: var(--c-slate-900);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--c-navy-mid);
+  box-shadow: 0 0 0 3px rgba(30, 58, 85, 0.10);
+}
+
+.form-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--c-slate-700);
+  margin-bottom: 0.375rem;
 }
